@@ -12,6 +12,7 @@ import com.example.insw.Main;
 import com.example.insw.model.Order;
 import com.example.insw.Searcher;
 import com.example.insw.view.OrderView;
+import com.example.insw.service.*;
 
 public class OrderController {
 
@@ -24,11 +25,16 @@ public class OrderController {
     // Atributo de clase Searcher
     Searcher searcher;
 
+    // Atributo de la clase ExchangeRate
+    ExchangeRate exchangeRate;
+
     public OrderController(OrderView view, List<Order> orders) {
         // Initialize attributes
         this.view = view;
         this.orders = orders;
         this.searcher = new Searcher();
+
+        this.exchangeRate = new ExchangeRate();
 
         // Adding action listener to the search button, call searchOrder on click
         // ...
@@ -41,11 +47,20 @@ public class OrderController {
         // ... display order if found, else display "Order not found."
         for (Order order : orders) {
             if (order.getId().equals(id)) {
-                view.displayOrder(order, 1.16);
+                try {
+                    // Obtener tipo de cambio de la API
+                    view.displayOrder(order, exchangeRate.getExchangeRate());
+
+                } catch (Exception e) {
+                    // Gestionar posibles errores
+                    log.error("Error al obtener el tipo de cambio", e);
+                    view.displayOrder(order, Double.NaN);
+                }
+
                 return;
             }
         }
 
-        view.displayOrder(null, 1.16);
+        view.displayOrder(null, Double.NaN);
     }
 }

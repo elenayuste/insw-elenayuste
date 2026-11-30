@@ -64,11 +64,11 @@ public class Order {
                     + " x" + articulo.getQuantity()
                     + " @ " + articulo.getUnitPrice() + "$"
                     + " (discount " + articulo.getDiscount() + "%)"
-                    + " = " + articulo.getDiscountedAmount() + "$\n";
+                    + " = " + articulo.getDiscountedAmount() + "€\n";
         }
 
-        resultado += "Gross total: " + getGrossTotal() + "$\n";
-        resultado += "Discounted total: " + getDiscountedTotal() + "$\n";
+        resultado += "Gross total(EUR): " + getGrossTotal() + "€\n";
+        resultado += "Discounted total(EUR): " + getDiscountedTotal() + "€\n";
 
         return resultado;
     }

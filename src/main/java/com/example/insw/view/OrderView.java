@@ -11,6 +11,7 @@ public class OrderView extends JFrame {
 
     public OrderView() {
         setTitle("Order Management");
+        setIconImage(new ImageIcon(getClass().getResource("/app.png")).getImage());
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new FlowLayout());
@@ -44,10 +45,16 @@ public class OrderView extends JFrame {
         if (order != null) {
             String resultado = order.toString();
 
-            resultado += "Gross total (USD): " + order.getGrossTotal() * rate + "$\n";
-            resultado += "Discounted total (USD): " + order.getDiscountedTotal() * rate + "$\n";
+            // Convertir los importes obtenidos en Euros a Dolares
+            if (Double.isFinite(rate) && rate > 0) {
+                resultado += "Gross total (USD): " + order.getGrossTotal() * rate + "$\n";
+                resultado += "Discounted total (USD): " + order.getDiscountedTotal() * rate + "$\n";
+            } else {
+                resultado += "Exchange rate unavailable.\n";
+            }
 
             resultArea.setText(resultado);
+
         } else {
             resultArea.setText("Order not found.");
         }
