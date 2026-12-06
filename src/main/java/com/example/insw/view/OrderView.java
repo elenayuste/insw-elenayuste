@@ -1,54 +1,75 @@
 package com.example.insw.view;
 
 import javax.swing.*;
-import com.example.insw.model.Order;
 import java.awt.*;
+import com.example.insw.model.Order;
 
-public class OrderView extends JFrame {
+public class OrderView extends JPanel {
+
     private JTextField searchField = new JTextField(10);
     private JButton searchButton = new JButton("Search");
     private JTextArea resultArea = new JTextArea(10, 40);
+    private JList<String> orderList = new JList<>();
+    private JButton backButton = new JButton("Back");
+    private JButton deleteButton = new JButton("Delete");
 
     public OrderView() {
-        setTitle("Order Management");
-        setIconImage(new ImageIcon(getClass().getResource("/app.png")).getImage());
-
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new FlowLayout());
 
-        // add new JLabel("Order ID:");
-        add(new JLabel("Order ID:"));
+        // Add order list
+        add(new JLabel("Available orders"));
+        orderList.setVisibleRowCount(5);
+        add(new JScrollPane(orderList));
 
-        // add to view the search field
+        // Add search field
+        add(new JLabel("Order ID:"));
         add(searchField);
-        // add to view the search button
+
+        // Add search button
         add(searchButton);
-        // add to view the result area inside a JScrollPane
+
+        // Add delete button
+        add(deleteButton);
+
+        // Add result area
         add(new JScrollPane(resultArea));
 
-        pack();
-        setVisible(true);
+        // Add back button
+        add(backButton);
     }
 
     public String getSearchId() {
-        // ...
         return searchField.getText();
     }
 
     public JButton getSearchButton() {
-        // ...
         return searchButton;
     }
 
+    public JButton getBackButton() {
+        return backButton;
+    }
+
+    public JButton getDeleteButton() {
+        return deleteButton;
+    }
+
+    public void displayOrderID(String[] id) {
+        orderList.setListData(id);
+    }
+
     public void displayOrder(Order order, double rate) {
-        // Display order details in resultArea
+
         if (order != null) {
             String resultado = order.toString();
 
             // Convertir los importes obtenidos en Euros a Dolares
             if (Double.isFinite(rate) && rate > 0) {
-                resultado += "Gross total (USD): " + order.getGrossTotal() * rate + "$\n";
-                resultado += "Discounted total (USD): " + order.getDiscountedTotal() * rate + "$\n";
+                resultado += "Gross total (USD): "
+                        + order.getGrossTotal() * rate + "$\n";
+
+                resultado += "Discounted total (USD): "
+                        + order.getDiscountedTotal() * rate + "$\n";
             } else {
                 resultado += "Exchange rate unavailable.\n";
             }
@@ -59,4 +80,22 @@ public class OrderView extends JFrame {
             resultArea.setText("Order not found.");
         }
     }
+
+    public void displayMessage(String message) {
+        JOptionPane.showMessageDialog(this, message);
+    }
+
+    public boolean confirmDelete(String id) {
+        return JOptionPane.showConfirmDialog(
+                this,
+                "Are you sure you want to delete order " + id + "?",
+                "Delete order",
+                JOptionPane.YES_NO_OPTION) == JOptionPane.YES_OPTION;
+    }
+
+    public void clearSearch() {
+        searchField.setText("");
+        resultArea.setText("");
+    }
+
 }

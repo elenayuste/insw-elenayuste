@@ -1,5 +1,6 @@
 package com.example.insw.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.example.insw.Calculator;
 
 public class Article {
@@ -51,6 +52,7 @@ public class Article {
         this.discount = discount;
     }
 
+    @JsonIgnore
     public double getGrossAmount() {
         Calculator calculator = new Calculator();
 
@@ -59,6 +61,7 @@ public class Article {
         return cantidad;
     }
 
+    @JsonIgnore
     public double getDiscountedAmount() {
         Calculator calculator = new Calculator();
 
